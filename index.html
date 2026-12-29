@@ -81,38 +81,39 @@
 
   <!-- 頂部導覽列 -->
   <header class="w-full bg-card/90 backdrop-blur-sm border-b border-borderWarm sticky top-0 z-30">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
-        <span class="w-9 h-9 rounded-full bg-jade text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-jadeDark transition-colors">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2 text-left group shrink-0">
+        <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-jade text-white flex items-center justify-center font-serif font-bold text-base sm:text-lg shadow-sm group-hover:bg-jadeDark transition-colors">
           禮
         </span>
         <div>
-          <span class="block font-serif font-bold text-base sm:text-lg text-walnut tracking-wide leading-tight">道場接待培訓</span>
-          <span class="block text-xs text-bronze font-medium tracking-widest">隨堂測驗系統</span>
+          <span class="block font-serif font-bold text-sm sm:text-lg text-walnut tracking-wide leading-tight">道場接待培訓</span>
+          <span class="hidden sm:block text-xs text-bronze font-medium tracking-widest">隨堂測驗系統</span>
         </div>
       </button>
 
-      <button
-        onclick="openGuideModal()"
-        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-jade bg-jadeLight border border-jade/20 hover:bg-jade hover:text-white transition-all shadow-sm"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
-        </svg>
-        <span>重點講義</span>
-      </button>
+      <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+        <button
+          onclick="openGuideModal()"
+          class="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-jade bg-jadeLight border border-jade/20 hover:bg-jade hover:text-white transition-all shadow-sm"
+        >
+          <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+          </svg>
+          <span>重點講義</span>
+        </button>
 
-      <div class="flex items-center gap-2">
         <button
           id="nav-user-btn"
           onclick="openAuthModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-walnut bg-white border border-borderWarm hover:border-bronze transition-all shadow-sm"
+          class="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-walnut bg-white border border-borderWarm hover:border-bronze transition-all shadow-sm"
         >
           <span id="nav-user-label">尚未登入</span>
         </button>
+
         <button
           onclick="openLeaderboardModal()"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-bronzeDark bg-bronzeLight border border-bronze/30 hover:bg-bronze hover:text-white transition-all shadow-sm"
+          class="shrink-0 inline-flex items-center gap-1 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-medium text-bronzeDark bg-bronzeLight border border-bronze/30 hover:bg-bronze hover:text-white transition-all shadow-sm"
         >
           <span>月度排行榜</span>
         </button>
@@ -121,83 +122,34 @@
   </header>
 
   <!-- 主要內容區 -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-center">
+  <main class="flex-1 w-full max-w-4xl mx-auto px-3.5 sm:px-6 py-4 sm:py-8 flex flex-col justify-start">
 
     <!-- ==================== 畫面一：首頁 ==================== -->
     <section id="view-home" class="animate-fade-in-up">
       <div class="bg-card rounded-3xl border border-borderWarm shadow-sm overflow-hidden">
-        <div class="bg-gradient-to-b from-bronzeLight/70 to-card px-6 sm:px-10 pt-10 pb-8 text-center border-b border-borderWarm/60">
-          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-bronze/30 text-bronze text-xs sm:text-sm font-medium tracking-widest mb-4 shadow-sm">
+        <div class="bg-gradient-to-b from-bronzeLight/70 to-card px-4 sm:px-10 pt-5 sm:pt-8 pb-4 sm:pb-6 text-center border-b border-borderWarm/60">
+          <div class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white border border-bronze/30 text-bronze text-xs font-medium tracking-widest mb-2.5 shadow-sm">
             <span>禮儀培訓</span>
             <span class="text-bronze/40">・</span>
             <span>溫故知新</span>
           </div>
-          <h1 class="font-serif font-bold text-2xl sm:text-4xl text-walnut tracking-wide mb-3 leading-snug">
+          <h1 class="font-serif font-bold text-xl sm:text-4xl text-walnut tracking-wide mb-1.5 leading-snug">
             道場接待培訓｜隨堂測驗
           </h1>
-          <p class="font-serif text-base sm:text-lg text-bronze font-medium tracking-wider mb-5">
+          <p class="font-serif text-xs sm:text-base text-bronze font-medium tracking-wider mb-2">
             一般接待 45 項・辦道接待工作細則
           </p>
-          <p class="text-sm sm:text-base text-walnutLight max-w-2xl mx-auto leading-relaxed">
+          <p class="hidden sm:block text-sm text-walnutLight max-w-2xl mx-auto leading-relaxed">
             請先選擇主分類與練習範圍，每次隨機抽取 10 題（若單一子類別不足 10 題則全數出題），選項順序自動打亂。
           </p>
         </div>
 
-        <div class="px-6 sm:px-10 py-8">
-          <div class="mb-6 p-4 rounded-2xl bg-paper border border-borderWarm flex flex-wrap items-center justify-between gap-3">
-            <div class="flex flex-wrap items-center gap-2 text-sm">
-              <span class="px-2.5 py-0.5 rounded-full bg-jadeLight text-jadeDark font-medium" id="home-month-badge">結算月份：--</span>
-              <span id="home-user-status" class="text-walnutLight">請先填寫佛堂、研究班與暱稱登入，測驗積分將同步寫入 Google 試算表。</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <button
-                onclick="openAuthModal()"
-                class="px-3.5 py-1.5 rounded-xl bg-white border border-bronze/40 text-walnut text-xs sm:text-sm font-medium hover:bg-bronzeLight/50 transition-colors"
-              >
-                登入／切換帳號
-              </button>
-              <button
-                onclick="openLeaderboardModal()"
-                class="px-3.5 py-1.5 rounded-xl bg-bronzeLight text-bronzeDark border border-bronze/30 text-xs sm:text-sm font-medium hover:bg-bronze hover:text-white transition-colors"
-              >
-                查看排行榜
-              </button>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 p-1.5 rounded-2xl bg-paper border border-borderWarm">
-            <button
-              id="main-tab-general"
-              onclick="switchMainTheme('general')"
-              class="py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm"
-            >
-              <span>分類一：一般接待</span>
-              <span class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-white/20">45 項</span>
-            </button>
-            <button
-              id="main-tab-bandao"
-              onclick="switchMainTheme('bandao')"
-              class="py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60"
-            >
-              <span>分類二：辦道接待</span>
-              <span class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-bronzeLight text-bronzeDark">工作細則 20 題</span>
-            </button>
-          </div>
-
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h2 class="font-serif font-semibold text-base sm:text-lg text-walnut flex items-center gap-2">
-              <span class="w-1.5 h-5 rounded-full bg-bronze inline-block"></span>
-              選擇子類別範圍
-            </h2>
-            <span id="selected-mode-hint" class="text-xs sm:text-sm text-walnutLight">將從全部 45 題隨機抽取 10 題</span>
-          </div>
-
-          <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8"></div>
-
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+        <div class="px-4 sm:px-10 py-5 sm:py-7">
+          <!-- 行動按鈕區提前至主分類上方（手機首屏立即可點） -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-2.5 mb-5">
             <button
               onclick="startQuiz()"
-              class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-jade text-white font-medium text-base tracking-wide shadow-md hover:bg-jadeDark active:scale-[0.98] transition-all"
+              class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-7 py-3 rounded-2xl bg-jade text-white font-medium text-base tracking-wide shadow-md hover:bg-jadeDark active:scale-[0.98] transition-all"
             >
               <span>開始隨機測驗</span>
               <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -206,68 +158,119 @@
             </button>
             <button
               onclick="openGuideModal()"
-              class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-white text-walnut border border-bronze/40 font-medium text-base tracking-wide hover:bg-bronzeLight/50 hover:border-bronze transition-all"
+              class="w-full sm:w-auto min-w-[180px] inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-2xl bg-white text-walnut border border-bronze/40 font-medium text-sm sm:text-base tracking-wide hover:bg-bronzeLight/50 hover:border-bronze transition-all"
             >
-              <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg class="w-4 h-4 sm:w-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
               </svg>
               <span>瀏覽重點講義</span>
             </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 mb-4 p-1 rounded-2xl bg-paper border border-borderWarm">
+            <button
+              id="main-tab-general"
+              onclick="switchMainTheme('general')"
+              class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 bg-jade text-white shadow-sm"
+            >
+              <span>一般接待</span>
+              <span class="text-xs font-sans font-normal px-1.5 py-0.5 rounded-full bg-white/20">45項</span>
+            </button>
+            <button
+              id="main-tab-bandao"
+              onclick="switchMainTheme('bandao')"
+              class="py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 text-walnutLight hover:text-walnut hover:bg-white/60"
+            >
+              <span>辦道接待</span>
+              <span class="text-xs font-sans font-normal px-1.5 py-0.5 rounded-full bg-bronzeLight text-bronzeDark">20題</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-1.5 mb-2.5">
+            <h2 class="font-serif font-semibold text-sm sm:text-lg text-walnut flex items-center gap-2">
+              <span class="w-1.5 h-4 sm:h-5 rounded-full bg-bronze inline-block"></span>
+              選擇子類別範圍
+            </h2>
+            <span id="selected-mode-hint" class="text-xs sm:text-sm text-walnutLight">將從全部 45 題隨機抽取 10 題</span>
+          </div>
+
+          <div id="category-grid" class="grid grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-3 mb-5"></div>
+
+          <div class="p-3 sm:p-4 rounded-2xl bg-paper border border-borderWarm flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+              <span class="px-2 py-0.5 rounded-full bg-jadeLight text-jadeDark font-medium" id="home-month-badge">結算月份：--</span>
+              <span id="home-user-status" class="text-walnutLight">請先填寫佛堂、研究班與暱稱登入，測驗積分將同步寫入 Google 試算表。</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="openAuthModal()"
+                class="px-3 py-1.5 rounded-xl bg-white border border-bronze/40 text-walnut text-xs sm:text-sm font-medium hover:bg-bronzeLight/50 transition-colors"
+              >
+                登入／切換帳號
+              </button>
+              <button
+                onclick="openLeaderboardModal()"
+                class="px-3 py-1.5 rounded-xl bg-bronzeLight text-bronzeDark border border-bronze/30 text-xs sm:text-sm font-medium hover:bg-bronze hover:text-white transition-colors"
+              >
+                查看排行榜
+              </button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- ==================== 畫面二：作答畫面 ==================== -->
+    <!-- ==================== 畫面二：作答畫面 ==================== -->
     <section id="view-quiz" class="hidden animate-fade-in-up">
-      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
-        <div class="flex items-center gap-2.5">
-          <span id="quiz-progress-text" class="font-serif font-bold text-lg text-walnut">第 1 / 10 題</span>
-          <span id="quiz-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-bronzeLight text-bronzeDark border border-bronze/25">
+      <div class="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2">
+          <span id="quiz-progress-text" class="font-serif font-bold text-base sm:text-lg text-walnut">第 1 / 10 題</span>
+          <span id="quiz-category-badge" class="px-2 py-0.5 rounded-full text-xs font-medium bg-bronzeLight text-bronzeDark border border-bronze/25">
             類別名稱
           </span>
-        </div>
-        <div class="flex items-center gap-3">
-          <span id="quiz-score-badge" class="text-sm font-medium text-jade bg-jadeLight px-3 py-1 rounded-full">
+          <span id="quiz-score-badge" class="text-xs sm:text-sm font-medium text-jade bg-jadeLight px-2.5 py-0.5 rounded-full">
             得分：0
           </span>
-          <button onclick="goHome()" class="text-xs text-walnutLight hover:text-walnut underline underline-offset-4">
-            返回首頁
-          </button>
         </div>
+
+        <button onclick="goHome()" class="text-xs text-walnutLight hover:text-walnut underline underline-offset-4 px-1">
+          返回首頁
+        </button>
       </div>
 
-      <div class="w-full h-2 bg-bronzeLight rounded-full overflow-hidden mb-6">
+      <div class="w-full h-2 bg-bronzeLight rounded-full overflow-hidden mb-4 sm:mb-6">
         <div id="quiz-progress-bar" class="h-full bg-jade rounded-full transition-all duration-300" style="width: 10%;"></div>
       </div>
 
-      <div class="bg-card rounded-3xl border border-borderWarm shadow-sm p-6 sm:p-9">
-        <div class="flex items-center gap-2 text-xs text-walnutLight mb-3">
+      <div class="bg-card rounded-3xl border border-borderWarm shadow-sm p-5 sm:p-9">
+        <div class="flex items-center gap-2 text-xs text-walnutLight mb-2.5">
           <span id="quiz-item-num" class="px-2 py-0.5 rounded bg-paper border border-borderWarm font-medium">項目 #1</span>
           <span id="quiz-item-title">重點標題</span>
         </div>
 
-        <h2 id="quiz-question-text" class="font-serif font-semibold text-lg sm:text-2xl text-walnut leading-relaxed mb-7">
+        <h2 id="quiz-question-text" class="font-serif font-semibold text-lg sm:text-2xl text-walnut leading-relaxed mb-5 sm:mb-7">
           題目載入中...
         </h2>
 
-        <div id="quiz-options-container" class="space-y-3"></div>
+        <div id="quiz-options-container" class="space-y-2.5 sm:space-y-3"></div>
 
-        <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-2xl border animate-fade-in-up">
+        <div id="quiz-feedback" class="hidden mt-5 sm:mt-6 p-4 sm:p-5 rounded-2xl border animate-fade-in-up">
           <div class="flex items-start gap-3">
             <div id="feedback-icon" class="mt-0.5 shrink-0"></div>
             <div class="flex-1">
-              <p id="feedback-status" class="font-serif font-bold text-base mb-1"></p>
-              <p id="feedback-explanation" class="text-sm sm:text-base text-walnut leading-relaxed"></p>
+              <p id="feedback-status" class="font-serif font-bold text-sm sm:text-base mb-1"></p>
+              <p id="feedback-explanation" class="text-xs sm:text-base text-walnut leading-relaxed"></p>
             </div>
           </div>
         </div>
 
-        <div class="mt-7 flex justify-end">
+        <!-- 下一題按鈕放回題目／解析下方 -->
+        <div class="mt-5 sm:mt-6 flex justify-end">
           <button
             id="btn-next-question"
             onclick="nextQuestion()"
-            class="hidden inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-jade text-white font-medium shadow-md hover:bg-jadeDark active:scale-[0.98] transition-all"
+            class="hidden w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-2xl bg-jade text-white text-sm sm:text-base font-medium shadow-sm hover:bg-jadeDark active:scale-[0.98] transition-all"
           >
             <span id="btn-next-text">下一題</span>
             <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -281,7 +284,7 @@
     <!-- ==================== 畫面三：結果總結 ==================== -->
     <section id="view-result" class="hidden animate-fade-in-up">
       <div class="bg-card rounded-3xl border border-borderWarm shadow-sm overflow-hidden mb-6">
-        <div class="bg-gradient-to-b from-jadeLight/70 to-card px-6 sm:px-10 py-9 text-center border-b border-borderWarm/60">
+        <div class="bg-gradient-to-b from-jadeLight/70 to-card px-6 sm:px-10 py-8 text-center border-b border-borderWarm/60">
           <p class="text-sm font-medium text-jade tracking-widest mb-2">測驗完成</p>
           <div class="inline-flex items-baseline justify-center gap-1 my-2">
             <span id="result-score" class="font-serif font-bold text-5xl sm:text-6xl text-walnut">0</span>
@@ -292,7 +295,7 @@
             評語載入中...
           </p>
 
-          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
             <button
               onclick="startQuiz()"
               class="w-full sm:w-auto min-w-[230px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-jade text-white font-medium text-base shadow-md hover:bg-jadeDark transition-all"
@@ -311,7 +314,7 @@
           </div>
         </div>
 
-        <div class="px-6 sm:px-10 py-7">
+        <div class="px-4 sm:px-10 py-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
             <h3 class="font-serif font-bold text-lg text-walnut flex items-center gap-2">
               <span class="w-1.5 h-5 rounded-full bg-bronze inline-block"></span>
@@ -330,7 +333,7 @@
 
   </main>
 
-  <footer class="w-full py-6 text-center text-xs text-walnutLight/75 border-t border-borderWarm/60 bg-paper">
+  <footer class="w-full py-5 text-center text-xs text-walnutLight/75 border-t border-borderWarm/60 bg-paper">
     道場接待培訓｜隨堂測驗 ・ 一般接待 45 項 ・ 辦道接待工作細則 ・ 每月 1 日自動結算新月榜
   </footer>
 
@@ -834,11 +837,11 @@
       const tabGen = document.getElementById('main-tab-general');
       const tabBd = document.getElementById('main-tab-bandao');
       if (theme === 'general') {
-        tabGen.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm';
-        tabBd.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60';
+        tabGen.className = 'py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 bg-jade text-white shadow-sm';
+        tabBd.className = 'py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 text-walnutLight hover:text-walnut hover:bg-white/60';
       } else {
-        tabBd.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm';
-        tabGen.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60';
+        tabBd.className = 'py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 bg-jade text-white shadow-sm';
+        tabGen.className = 'py-2.5 sm:py-3 px-3 sm:px-4 rounded-xl font-serif font-bold text-sm sm:text-base transition-all flex items-center justify-center gap-1.5 text-walnutLight hover:text-walnut hover:bg-white/60';
       }
       renderCategorySelector();
     }
@@ -861,15 +864,15 @@
         btn.type = 'button';
         btn.onclick = () => selectCategory(cat.id);
         btn.className = isSelected
-          ? 'text-left p-4 rounded-2xl border-2 border-jade bg-jadeLight/60 shadow-sm transition-all'
-          : 'text-left p-4 rounded-2xl border border-borderWarm bg-paper/60 hover:border-bronze/60 hover:bg-bronzeLight/30 transition-all';
+          ? 'text-left p-3 sm:p-4 rounded-2xl border-2 border-jade bg-jadeLight/60 shadow-sm transition-all'
+          : 'text-left p-3 sm:p-4 rounded-2xl border border-borderWarm bg-paper/60 hover:border-bronze/60 hover:bg-bronzeLight/30 transition-all';
 
         btn.innerHTML = `
-          <div class="flex items-center justify-between gap-2 mb-1">
-            <span class="font-serif font-bold text-sm sm:text-base ${isSelected ? 'text-jadeDark' : 'text-walnut'}">${cat.short}</span>
-            <span class="text-xs px-2 py-0.5 rounded-full ${isSelected ? 'bg-jade text-white' : 'bg-white text-walnutLight border border-borderWarm'}">${cat.countLabel}</span>
+          <div class="flex items-center justify-between gap-1.5 mb-0.5">
+            <span class="font-serif font-bold text-xs sm:text-base ${isSelected ? 'text-jadeDark' : 'text-walnut'}">${cat.short}</span>
+            <span class="text-[11px] sm:text-xs px-1.5 sm:px-2 py-0.5 rounded-full shrink-0 ${isSelected ? 'bg-jade text-white' : 'bg-white text-walnutLight border border-borderWarm'}">${cat.countLabel}</span>
           </div>
-          <p class="text-xs text-walnutLight">${cat.range}</p>
+          <p class="text-[11px] sm:text-xs text-walnutLight">${cat.range}</p>
         `;
         grid.appendChild(btn);
       });
@@ -934,7 +937,7 @@
         btn.type = 'button';
         btn.id = `opt-btn-${idx}`;
         btn.onclick = () => selectAnswer(idx);
-        btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border border-borderWarm bg-paper/50 hover:bg-bronzeLight/40 hover:border-bronze/60 transition-all flex items-start gap-3.5 group';
+        btn.className = 'w-full text-left p-3.5 sm:p-5 rounded-2xl border border-borderWarm bg-paper/50 hover:bg-bronzeLight/40 hover:border-bronze/60 transition-all flex items-start gap-3 group';
         btn.innerHTML = `
           <span class="shrink-0 w-7 h-7 rounded-full bg-white border border-borderWarm text-walnut font-serif font-bold text-sm flex items-center justify-center group-hover:border-bronze group-hover:text-bronzeDark transition-colors">${letters[idx]}</span>
           <span class="text-sm sm:text-base text-walnut leading-relaxed pt-0.5">${optText}</span>
@@ -944,7 +947,7 @@
 
       document.getElementById('quiz-feedback').classList.add('hidden');
       document.getElementById('btn-next-question').classList.add('hidden');
-      document.getElementById('btn-next-text').textContent = currentIndex === total - 1 ? '查看測驗結果' : '下一題';
+      document.getElementById('btn-next-text').textContent = currentIndex === total - 1 ? '查看結果' : '下一題';
     }
 
     function selectAnswer(chosenIndex) {
@@ -966,11 +969,11 @@
         btn.classList.remove('hover:bg-bronzeLight/40', 'hover:border-bronze/60');
 
         if (idx === q.correctShuffledIndex) {
-          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-jade bg-jadeLight text-jadeDark flex items-start gap-3.5';
+          btn.className = 'w-full text-left p-3.5 sm:p-5 rounded-2xl border-2 border-jade bg-jadeLight text-jadeDark flex items-start gap-3';
         } else if (idx === chosenIndex && !isCorrect) {
-          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-crimson bg-crimsonLight text-crimson flex items-start gap-3.5';
+          btn.className = 'w-full text-left p-3.5 sm:p-5 rounded-2xl border-2 border-crimson bg-crimsonLight text-crimson flex items-start gap-3';
         } else {
-          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border border-borderWarm bg-paper/30 opacity-60 flex items-start gap-3.5';
+          btn.className = 'w-full text-left p-3.5 sm:p-5 rounded-2xl border border-borderWarm bg-paper/30 opacity-60 flex items-start gap-3';
         }
       });
 
@@ -984,12 +987,12 @@
         feedbackBox.classList.add('bg-jadeLight', 'border-jade/30');
         feedbackIcon.innerHTML = `<span class="w-7 h-7 rounded-full bg-jade text-white flex items-center justify-center font-bold text-sm">✓</span>`;
         feedbackStatus.textContent = '回答正確！+10 分';
-        feedbackStatus.className = 'font-serif font-bold text-base mb-1 text-jadeDark';
+        feedbackStatus.className = 'font-serif font-bold text-sm sm:text-base mb-1 text-jadeDark';
       } else {
         feedbackBox.classList.add('bg-crimsonLight', 'border-crimson/30');
         feedbackIcon.innerHTML = `<span class="w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center font-bold text-sm">✕</span>`;
         feedbackStatus.textContent = '這題答錯了，沒關係再記一次重點：';
-        feedbackStatus.className = 'font-serif font-bold text-base mb-1 text-crimson';
+        feedbackStatus.className = 'font-serif font-bold text-sm sm:text-base mb-1 text-crimson';
       }
 
       feedbackExplanation.textContent = q.explanation;
