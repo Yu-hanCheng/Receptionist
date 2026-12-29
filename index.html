@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>道場接待培訓｜隨堂測驗</title>
+  <!-- Google Fonts: Noto Serif TC & Noto Sans TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF7F2',
+            card: '#FFFFFF',
+            walnut: '#3A2E25',
+            walnutLight: '#6B5B4E',
+            bronze: '#9A7B4F',
+            bronzeLight: '#F3ECE2',
+            bronzeDark: '#7C613B',
+            jade: '#2F4F4F',
+            jadeLight: '#E8EFEF',
+            jadeDark: '#213A3A',
+            crimson: '#9E423C',
+            crimsonLight: '#F9ECEB',
+            borderWarm: '#E6DDD2'
+          },
+          fontFamily: {
+            serif: ['"Noto Serif TC"', 'serif'],
+            sans: ['"Noto Sans TC"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF7F2;
+      background-image: radial-gradient(rgba(154, 123, 79, 0.06) 1px, transparent 0);
+      background-size: 24px 24px;
+      color: #3A2E25;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-in-up {
+      animation: fadeInUp 0.3s ease-out forwards;
+    }
+
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-track {
+      background: #F3ECE2;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #C8B69C;
+      border-radius: 999px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb:hover {
+      background: #9A7B4F;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部導覽列 -->
+  <header class="w-full bg-card/90 backdrop-blur-sm border-b border-borderWarm sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group">
+        <span class="w-9 h-9 rounded-full bg-jade text-white flex items-center justify-center font-serif font-bold text-lg shadow-sm group-hover:bg-jadeDark transition-colors">
+          禮
+        </span>
+        <div>
+          <span class="block font-serif font-bold text-base sm:text-lg text-walnut tracking-wide leading-tight">道場接待培訓</span>
+          <span class="block text-xs text-bronze font-medium tracking-widest">隨堂測驗系統</span>
+        </div>
+      </button>
+
+      <button
+        onclick="openGuideModal()"
+        class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-jade bg-jadeLight border border-jade/20 hover:bg-jade hover:text-white transition-all shadow-sm"
+      >
+        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        <span>重點講義</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button
+          id="nav-user-btn"
+          onclick="openAuthModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-walnut bg-white border border-borderWarm hover:border-bronze transition-all shadow-sm"
+        >
+          <span id="nav-user-label">尚未登入</span>
+        </button>
+        <button
+          onclick="openLeaderboardModal()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-sm font-medium text-bronzeDark bg-bronzeLight border border-bronze/30 hover:bg-bronze hover:text-white transition-all shadow-sm"
+        >
+          <span>月度排行榜</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 sm:px-6 py-8 sm:py-10 flex flex-col justify-center">
+
+    <!-- ==================== 畫面一：首頁 ==================== -->
+    <section id="view-home" class="animate-fade-in-up">
+      <div class="bg-card rounded-3xl border border-borderWarm shadow-sm overflow-hidden">
+        <div class="bg-gradient-to-b from-bronzeLight/70 to-card px-6 sm:px-10 pt-10 pb-8 text-center border-b border-borderWarm/60">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white border border-bronze/30 text-bronze text-xs sm:text-sm font-medium tracking-widest mb-4 shadow-sm">
+            <span>禮儀培訓</span>
+            <span class="text-bronze/40">・</span>
+            <span>溫故知新</span>
+          </div>
+          <h1 class="font-serif font-bold text-2xl sm:text-4xl text-walnut tracking-wide mb-3 leading-snug">
+            道場接待培訓｜隨堂測驗
+          </h1>
+          <p class="font-serif text-base sm:text-lg text-bronze font-medium tracking-wider mb-5">
+            一般接待 45 項・辦道接待工作細則
+          </p>
+          <p class="text-sm sm:text-base text-walnutLight max-w-2xl mx-auto leading-relaxed">
+            請先選擇主分類與練習範圍，每次隨機抽取 10 題（若單一子類別不足 10 題則全數出題），選項順序自動打亂。
+          </p>
+        </div>
+
+        <div class="px-6 sm:px-10 py-8">
+          <div class="mb-6 p-4 rounded-2xl bg-paper border border-borderWarm flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-sm">
+              <span class="px-2.5 py-0.5 rounded-full bg-jadeLight text-jadeDark font-medium" id="home-month-badge">結算月份：--</span>
+              <span id="home-user-status" class="text-walnutLight">請先填寫佛堂、研究班與暱稱登入，測驗積分將同步寫入 Google 試算表。</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="openAuthModal()"
+                class="px-3.5 py-1.5 rounded-xl bg-white border border-bronze/40 text-walnut text-xs sm:text-sm font-medium hover:bg-bronzeLight/50 transition-colors"
+              >
+                登入／切換帳號
+              </button>
+              <button
+                onclick="openLeaderboardModal()"
+                class="px-3.5 py-1.5 rounded-xl bg-bronzeLight text-bronzeDark border border-bronze/30 text-xs sm:text-sm font-medium hover:bg-bronze hover:text-white transition-colors"
+              >
+                查看排行榜
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-7 p-1.5 rounded-2xl bg-paper border border-borderWarm">
+            <button
+              id="main-tab-general"
+              onclick="switchMainTheme('general')"
+              class="py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm"
+            >
+              <span>分類一：一般接待</span>
+              <span class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-white/20">45 項</span>
+            </button>
+            <button
+              id="main-tab-bandao"
+              onclick="switchMainTheme('bandao')"
+              class="py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60"
+            >
+              <span>分類二：辦道接待</span>
+              <span class="text-xs font-sans font-normal px-2 py-0.5 rounded-full bg-bronzeLight text-bronzeDark">工作細則 20 題</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <h2 class="font-serif font-semibold text-base sm:text-lg text-walnut flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-bronze inline-block"></span>
+              選擇子類別範圍
+            </h2>
+            <span id="selected-mode-hint" class="text-xs sm:text-sm text-walnutLight">將從全部 45 題隨機抽取 10 題</span>
+          </div>
+
+          <div id="category-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-8"></div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button
+              onclick="startQuiz()"
+              class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-jade text-white font-medium text-base tracking-wide shadow-md hover:bg-jadeDark active:scale-[0.98] transition-all"
+            >
+              <span>開始隨機測驗</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+              </svg>
+            </button>
+            <button
+              onclick="openGuideModal()"
+              class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-2xl bg-white text-walnut border border-bronze/40 font-medium text-base tracking-wide hover:bg-bronzeLight/50 hover:border-bronze transition-all"
+            >
+              <svg class="w-5 h-5 text-bronze" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>
+              </svg>
+              <span>瀏覽重點講義</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面二：作答畫面 ==================== -->
+    <section id="view-quiz" class="hidden animate-fade-in-up">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
+        <div class="flex items-center gap-2.5">
+          <span id="quiz-progress-text" class="font-serif font-bold text-lg text-walnut">第 1 / 10 題</span>
+          <span id="quiz-category-badge" class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-bronzeLight text-bronzeDark border border-bronze/25">
+            類別名稱
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="quiz-score-badge" class="text-sm font-medium text-jade bg-jadeLight px-3 py-1 rounded-full">
+            得分：0
+          </span>
+          <button onclick="goHome()" class="text-xs text-walnutLight hover:text-walnut underline underline-offset-4">
+            返回首頁
+          </button>
+        </div>
+      </div>
+
+      <div class="w-full h-2 bg-bronzeLight rounded-full overflow-hidden mb-6">
+        <div id="quiz-progress-bar" class="h-full bg-jade rounded-full transition-all duration-300" style="width: 10%;"></div>
+      </div>
+
+      <div class="bg-card rounded-3xl border border-borderWarm shadow-sm p-6 sm:p-9">
+        <div class="flex items-center gap-2 text-xs text-walnutLight mb-3">
+          <span id="quiz-item-num" class="px-2 py-0.5 rounded bg-paper border border-borderWarm font-medium">項目 #1</span>
+          <span id="quiz-item-title">重點標題</span>
+        </div>
+
+        <h2 id="quiz-question-text" class="font-serif font-semibold text-lg sm:text-2xl text-walnut leading-relaxed mb-7">
+          題目載入中...
+        </h2>
+
+        <div id="quiz-options-container" class="space-y-3"></div>
+
+        <div id="quiz-feedback" class="hidden mt-6 p-5 rounded-2xl border animate-fade-in-up">
+          <div class="flex items-start gap-3">
+            <div id="feedback-icon" class="mt-0.5 shrink-0"></div>
+            <div class="flex-1">
+              <p id="feedback-status" class="font-serif font-bold text-base mb-1"></p>
+              <p id="feedback-explanation" class="text-sm sm:text-base text-walnut leading-relaxed"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-7 flex justify-end">
+          <button
+            id="btn-next-question"
+            onclick="nextQuestion()"
+            class="hidden inline-flex items-center gap-2 px-7 py-3 rounded-2xl bg-jade text-white font-medium shadow-md hover:bg-jadeDark active:scale-[0.98] transition-all"
+          >
+            <span id="btn-next-text">下一題</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 畫面三：結果總結 ==================== -->
+    <section id="view-result" class="hidden animate-fade-in-up">
+      <div class="bg-card rounded-3xl border border-borderWarm shadow-sm overflow-hidden mb-6">
+        <div class="bg-gradient-to-b from-jadeLight/70 to-card px-6 sm:px-10 py-9 text-center border-b border-borderWarm/60">
+          <p class="text-sm font-medium text-jade tracking-widest mb-2">測驗完成</p>
+          <div class="inline-flex items-baseline justify-center gap-1 my-2">
+            <span id="result-score" class="font-serif font-bold text-5xl sm:text-6xl text-walnut">0</span>
+            <span id="result-total" class="font-serif text-xl sm:text-2xl text-walnutLight">/ 100 分</span>
+          </div>
+          <p id="result-accuracy" class="text-sm text-bronze font-medium mb-4">答對 0 / 10 題（正確率 0%）</p>
+          <p id="result-comment" class="font-serif text-base sm:text-lg text-walnut max-w-xl mx-auto leading-relaxed">
+            評語載入中...
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-7">
+            <button
+              onclick="startQuiz()"
+              class="w-full sm:w-auto min-w-[230px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-jade text-white font-medium text-base shadow-md hover:bg-jadeDark transition-all"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span>再測一次（同分類）</span>
+            </button>
+            <button
+              onclick="goHome()"
+              class="w-full sm:w-auto min-w-[180px] inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-white text-walnut border border-bronze/40 font-medium text-base hover:bg-bronzeLight/50 transition-all"
+            >
+              <span>返回首頁選分類</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-10 py-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-serif font-bold text-lg text-walnut flex items-center gap-2">
+              <span class="w-1.5 h-5 rounded-full bg-bronze inline-block"></span>
+              作答回顧與解析
+            </h3>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="filter-all" onclick="filterReview('all')" class="px-3 py-1 rounded-full bg-walnut text-white font-medium">全部</button>
+              <button id="filter-wrong" onclick="filterReview('wrong')" class="px-3 py-1 rounded-full bg-paper text-walnutLight border border-borderWarm hover:border-crimson/50">只看錯題</button>
+            </div>
+          </div>
+
+          <div id="result-review-list" class="space-y-4"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="w-full py-6 text-center text-xs text-walnutLight/75 border-t border-borderWarm/60 bg-paper">
+    道場接待培訓｜隨堂測驗 ・ 一般接待 45 項 ・ 辦道接待工作細則 ・ 每月 1 日自動結算新月榜
+  </footer>
+
+  <!-- ==================== 彈窗：登入與 Google 試算表連線 ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-walnut/50 backdrop-blur-sm">
+    <div class="bg-card w-full max-w-lg rounded-3xl shadow-2xl border border-borderWarm overflow-hidden animate-fade-in-up">
+      <div class="px-6 py-4 bg-gradient-to-r from-bronzeLight/70 to-jadeLight/50 border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-walnut">前賢登入與試算表連線</h3>
+          <p class="text-xs text-walnutLight mt-0.5">登入資訊（佛堂／研究班／暱稱）與積分將同步至 Google 試算表</p>
+        </div>
+        <button onclick="closeAuthModal()" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-borderWarm flex items-center justify-center text-walnut" aria-label="關閉登入視窗">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-walnut mb-1">佛堂（必填）</label>
+          <input id="auth-temple-input" type="text" placeholder="OO佛堂" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper text-walnut focus:outline-none focus:border-jade" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-walnut mb-1">研究班（必填）</label>
+          <input id="auth-class-input" type="text" placeholder="例如：新民班、培德班、講師" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper text-walnut focus:outline-none focus:border-jade" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-walnut mb-1">暱稱（必填）</label>
+          <input id="auth-nickname-input" type="text" placeholder="例如：小玉、阿明" class="w-full px-4 py-2.5 rounded-xl border border-borderWarm bg-paper text-walnut focus:outline-none focus:border-jade" />
+          <p id="auth-feedback" class="text-xs text-crimson mt-2 hidden"></p>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="logoutUser()" class="px-4 py-2 rounded-xl text-xs sm:text-sm text-crimson bg-crimsonLight border border-crimson/20 hover:bg-crimson hover:text-white transition-colors">
+            登出
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeAuthModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm bg-paper border border-borderWarm text-walnut">取消</button>
+            <button type="button" onclick="submitLogin()" class="px-5 py-2 rounded-xl text-xs sm:text-sm bg-jade text-white font-medium hover:bg-jadeDark">確認登入並同步</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：月度排行榜 ==================== -->
+  <div id="leaderboard-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-walnut/50 backdrop-blur-sm">
+    <div class="bg-card w-full max-w-2xl max-h-[86vh] rounded-3xl shadow-2xl border border-borderWarm flex flex-col overflow-hidden animate-fade-in-up">
+      <div class="px-6 py-4 bg-gradient-to-r from-jadeLight/70 to-bronzeLight/50 border-b border-borderWarm flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-walnut">每月積分排行榜</h3>
+          <p id="lb-subtitle" class="text-xs text-walnutLight mt-0.5">每月 1 日自動結算新月份積分</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <select id="lb-month-select" onchange="loadLeaderboard()" class="px-3 py-1.5 rounded-xl border border-borderWarm bg-white text-xs sm:text-sm text-walnut"></select>
+          <button onclick="closeLeaderboardModal()" class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-borderWarm flex items-center justify-center text-walnut" aria-label="關閉排行榜">✕</button>
+        </div>
+      </div>
+      <div id="leaderboard-body" class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-2.5"></div>
+      <div class="px-6 py-3.5 border-t border-borderWarm bg-paper flex items-center justify-between gap-2">
+        <span id="lb-sync-status" class="text-xs text-walnutLight">已設定雲端試算表連線</span>
+        <button onclick="loadLeaderboard()" class="px-4 py-1.5 rounded-xl bg-jade text-white text-xs sm:text-sm font-medium hover:bg-jadeDark">重新整理</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 彈窗：雙頁籤重點講義 ==================== -->
+  <div id="guide-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-walnut/50 backdrop-blur-sm">
+    <div class="bg-card w-full max-w-3xl max-h-[88vh] rounded-3xl shadow-2xl border border-borderWarm flex flex-col overflow-hidden animate-fade-in-up">
+      <div class="px-6 py-4 bg-gradient-to-r from-jadeLight/70 to-bronzeLight/50 border-b border-borderWarm flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg sm:text-xl text-walnut">接待培訓重點講義</h3>
+          <p class="text-xs sm:text-sm text-walnutLight mt-0.5">完整收錄「一般接待 45 項」與「辦道接待工作細則」</p>
+        </div>
+        <button
+          onclick="closeGuideModal()"
+          class="w-9 h-9 rounded-full bg-white/80 hover:bg-white border border-borderWarm flex items-center justify-center text-walnut transition-colors"
+          aria-label="關閉講義"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="px-5 sm:px-6 pt-3 pb-2 bg-paper border-b border-borderWarm flex gap-2">
+        <button
+          id="guide-tab-general"
+          onclick="switchGuideTab('general')"
+          class="px-4 py-2 rounded-xl text-sm font-serif font-semibold bg-jade text-white shadow-sm transition-all"
+        >
+          一般接待（45項）
+        </button>
+        <button
+          id="guide-tab-bandao"
+          onclick="switchGuideTab('bandao')"
+          class="px-4 py-2 rounded-xl text-sm font-serif font-semibold text-walnutLight bg-white border border-borderWarm hover:text-walnut transition-all"
+        >
+          辦道接待細則
+        </button>
+      </div>
+
+      <div id="guide-modal-body" class="p-5 sm:p-6 overflow-y-auto custom-scroll space-y-6"></div>
+
+      <div class="px-6 py-3.5 border-t border-borderWarm bg-paper flex justify-end">
+        <button
+          onclick="closeGuideModal()"
+          class="px-6 py-2 rounded-xl bg-jade text-white text-sm font-medium hover:bg-jadeDark transition-colors"
+        >
+          關閉講義
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzbCb6F39TmKUidaQpPRKygZaVqCL22agJZNZHUAEqtRxmWJSWdVFnho00KG9Uiob-v8A/exec';
+
+    const GENERAL_CATEGORIES = [
+      { id: 'all', name: '全部隨機 10 題', short: '綜合測驗', range: '第 1–45 項', countLabel: '隨機 10 題' },
+      { id: 'cat1', name: '一、儀容儀表與心態準備', short: '儀容與心態', range: '第 1–8 項', countLabel: '共 8 題' },
+      { id: 'cat2', name: '二、迎賓與問候禮儀', short: '迎賓與問候', range: '第 9–16 項', countLabel: '共 8 題' },
+      { id: 'cat3', name: '三、路線引導與動線規劃', short: '路線與動線', range: '第 17–24 項', countLabel: '共 8 題' },
+      { id: 'cat4', name: '四、言談應對與溝通技巧', short: '言談與溝通', range: '第 25–32 項', countLabel: '共 8 題' },
+      { id: 'cat5', name: '五、佛堂禮儀與奉茶服務', short: '佛堂與奉茶', range: '第 33–39 項', countLabel: '共 7 題' },
+      { id: 'cat6', name: '六、突發應變與團隊合作', short: '應變與合作', range: '第 40–45 項', countLabel: '共 6 題' }
+    ];
+
+    const BANDAO_CATEGORIES = [
+      { id: 'all', name: '全部隨機 10 題', short: '辦道綜合測驗', range: '全部 20 題', countLabel: '隨機 10 題' },
+      { id: 'bd1', name: '一般接待與茶水', short: '一般接待與茶水', range: '第 1–5 題', countLabel: '共 5 題' },
+      { id: 'bd2', name: '講師接待', short: '講師接待', range: '第 6–12 題', countLabel: '共 7 題' },
+      { id: 'bd3', name: '點傳師接待', short: '點傳師接待', range: '第 13–18 題', countLabel: '共 6 題' },
+      { id: 'bd4', name: '細則說明與擺放', short: '細則說明與擺放', range: '第 19–20 題', countLabel: '共 2 題' }
+    ];
+
+    const GENERAL_QUESTION_BANK = [
+      { num: 1, catId: 'cat1', catName: '儀容與心態', title: '服裝整潔端莊', question: '關於接待人員的「服裝整潔端莊」，下列哪一項最符合規範？', options: ['依道場規定穿著標準服裝，衣物平整無皺褶', '只要穿著自己覺得最舒適的休閒運動服即可', '服裝可隨個人喜好混搭流行配件', '深色外套有明顯皺褶也無妨，只要乾淨就好'], answerIndex: 0, explanation: '依道場規定穿著標準服裝（如深色套裝、道服或指定制服），衣物平整無皺褶，展現道場莊嚴。' },
+      { num: 2, catId: 'cat1', catName: '儀容與心態', title: '儀容清爽得體', question: '接待人員執勤時的「儀容清爽得體」，下列哪一項敘述正確？', options: ['長髮盤起、指甲修剪乾淨，女眾淡妝或男眾修面整潔', '女眾應化濃妝以示對來賓的重視', '長髮自然披肩最顯親切自然', '男眾留著未修整的落腮鬍較顯穩重'], answerIndex: 0, explanation: '頭髮梳理整齊（長髮盤起）、指甲修剪乾淨、淡妝（女眾）或修面整潔（男眾），保持清爽得體。' },
+      { num: 3, catId: 'cat1', catName: '儀容與心態', title: '鞋襪規範', question: '接待人員在「鞋襪規範」方面，應避免穿著下列哪種鞋款？', options: ['露趾鞋或聲響過大的鞋跟', '素雅包鞋與素色襪子', '軟底好行走的素色平底包鞋', '整潔的黑色素面包鞋'], answerIndex: 0, explanation: '應穿著素雅包鞋與素色襪子，避免露趾鞋或聲響過大的鞋跟，以免影響莊嚴氛圍。' },
+      { num: 4, catId: 'cat1', catName: '儀容與心態', title: '配戴名牌與徽章', question: '接待人員的名牌與徽章，應該統一配戴在什麼位置？', options: ['左胸前，端正不歪斜', '右胸前或衣領上方', '腰間掛繩處方便隨手拿取', '掛在隨身包包背帶上即可'], answerIndex: 0, explanation: '配戴名牌與徽章應統一配戴於左胸前，且端正不歪斜。' },
+      { num: 5, catId: 'cat1', catName: '儀容與心態', title: '提前到崗準備', question: '法會或班程開始前，接待人員至少應提前多久到崗完成環境巡視與人員編組？', options: ['30 至 60 分鐘', '5 至 10 分鐘', '準時在活動開始那一刻到達', '前一天晚上到崗即可'], answerIndex: 0, explanation: '法會或班程開始前至少 30 至 60 分鐘到崗，完成環境巡視與人員編組，確保準備周全。' },
+      { num: 6, catId: 'cat1', catName: '儀容與心態', title: '調整心念與道氣', question: '迎賓前「調整心念與道氣」的重點為何？', options: ['放下個人情緒，保持歡喜心、恭敬心與感恩心，面帶自然微笑', '若心情不好就直接板起臉，以免露出假笑', '保持嚴肅不苟言笑，才能顯現道場的威嚴', '將注意力放在私人煩惱上，減少與人眼神交會'], answerIndex: 0, explanation: '接待首重內外兼修，應放下個人情緒，保持歡喜心、恭敬心與感恩心，面帶自然微笑。' },
+      { num: 7, catId: 'cat1', catName: '儀容與心態', title: '手機靜音管理', question: '執勤期間，接待人員應如何管理個人手機？', options: ['轉為震動或關機，不在崗位上滑手機', '保持響鈴最大聲以免漏接親友電話', '沒有來賓經過時可以在崗位上滑手機', '戴上單邊耳機邊聽音樂邊接待'], answerIndex: 0, explanation: '執勤期間手機須轉為震動或關機，切勿在崗位上滑手機，展現專業與恭敬。' },
+      { num: 8, catId: 'cat1', catName: '儀容與心態', title: '站姿與坐姿端正', question: '接待人員在崗位上的站姿，雙手自然交握抱拳時應遵循哪種方式？', options: ['男左女右抱拳或自然垂放，不倚靠牆壁或柱子', '男右女左交握，可稍微倚靠柱子休息', '雙手交叉抱胸顯得更有自信', '雙手插在口袋裡保持輕鬆'], answerIndex: 0, explanation: '站姿與坐姿應端正：抬頭挺胸、雙手自然交握（男左女右抱拳或自然垂放），不倚靠牆壁或柱子。' },
+      { num: 9, catId: 'cat2', catName: '迎賓與問候', title: '主動目光接觸', question: '距離來賓約多遠時，接待人員就應主動以溫暖眼神注視對方並微笑示意？', options: ['3 至 5 步', '走到正對面 0.5 步內', '至少 20 公尺外', '等來賓主動開口叫人時'], answerIndex: 0, explanation: '距離來賓約 3 至 5 步時，即應以溫暖的眼神注視對方並微笑示意，展現主動熱忱。' },
+      { num: 10, catId: 'cat2', catName: '迎賓與問候', title: '標準問候語', question: '迎賓時的標準問候方式與用語，下列何者最恰當？', options: ['雙手抱拳作揖，道聲「前賢好」、「道親好」或依身分稱呼', '單手揮手喊一聲「哈囉」即可', '點頭不語，直接用手指向報到處', '直接詢問對方「您今天是哪一班的」'], answerIndex: 0, explanation: '應雙手抱拳作揖，道聲「前賢好」、「道親好」或依身分稱呼（如「點傳師好」、「講師好」）。' },
+      { num: 11, catId: 'cat2', catName: '迎賓與問候', title: '鞠躬角度拿捏', question: '向點傳師、前輩或貴賓問候時，應行幾度的鞠躬禮？', options: ['30 至 45 度', '約 10 度點頭即可', '90 度跪拜禮', '不須鞠躬，握手即可'], answerIndex: 0, explanation: '一般問候點頭致意（約 15 度）；向點傳師、前輩或貴賓問候時，行 30 至 45 度鞠躬禮。' },
+      { num: 12, catId: 'cat2', catName: '迎賓與問候', title: '親切稱呼來賓', question: '對於初次見面的來賓，最適合以哪一種稱呼表示尊敬與親切？', options: ['「前賢」、「大德」', '「喂」、「那位先生／小姐」', '直接連名帶姓稱呼', '「新來的」'], answerIndex: 0, explanation: '若認識來賓，主動叫出姓氏或職稱拉近距離；初次見面則以「前賢」、「大德」相稱。' },
+      { num: 13, catId: 'cat2', catName: '迎賓與問候', title: '雨具與隨身物品協助', question: '雨天迎賓或看見來賓提重物時，接待人員應採取什麼行動？', options: ['主動遞上傘套、協助放傘，或主動上前協助提重物', '請來賓自己把濕雨傘直接帶進佛堂內', '站在原地提醒對方小心滴水就好', '要求來賓將重物放在馬路邊'], answerIndex: 0, explanation: '雨天應主動遞上傘套或協助放置雨傘；見提重物者主動上前協助，體貼來賓需求。' },
+      { num: 14, catId: 'cat2', catName: '迎賓與問候', title: '引導脫鞋與置鞋', question: '引導來賓進入佛堂或脫鞋區時，鞋子放入鞋櫃的一般規範為何？', options: ['鞋頭朝外或依該佛堂規範整齊擺放', '隨意交疊擺放節省空間', '鞋尖朝內、鞋跟朝外任意擺放', '將鞋子留在脫鞋區中央通道即可'], answerIndex: 0, explanation: '在進入佛堂或脫鞋區前，親切提醒並引導將鞋子整齊放入鞋櫃（鞋頭朝外或依該佛堂規範擺放）。' },
+      { num: 15, catId: 'cat2', catName: '迎賓與問候', title: '遞送鞋袋或號碼牌', question: '若場地需要使用鞋袋或號碼牌，接待人員應如何遞送給來賓？', options: ['雙手遞上並說明保管方式', '單手隨手遞出，不需額外說明', '將鞋袋放在地上請來賓自取', '請來賓自行到櫃台後方拿取'], answerIndex: 0, explanation: '若場地需使用鞋袋或號碼牌，應雙手遞上並親切說明保管方式。' },
+      { num: 16, catId: 'cat2', catName: '迎賓與問候', title: '長幼有序照顧', question: '面對長者、孕婦、行動不便者及攜帶幼童的道親，接待原則為何？', options: ['優先關照，提供必要攙扶或無障礙引導', '要求他們與所有人一樣排在隊伍最後', '只口頭指路，避免任何協助', '請他們先在門外等候活動結束'], answerIndex: 0, explanation: '秉持長幼有序，優先關照長者、孕婦、行動不便者及攜帶幼童的道親，提供必要攙扶或無障礙引導。' },
+      { num: 17, catId: 'cat3', catName: '路線與動線', title: '熟悉場地配置', question: '下列哪一項不屬於接待人員「熟悉場地配置」所必記的位置？', options: ['附近便利商店的促銷貨架', '佛堂、講堂、餐廳與洗手間位置', '哺乳室與無障礙設施位置', '緊急出口位置'], answerIndex: 0, explanation: '接待人員應熟記佛堂、講堂、餐廳、洗手間、哺乳室、無障礙設施及緊急出口位置。' },
+      { num: 18, catId: 'cat3', catName: '路線與動線', title: '標準引導手勢', question: '為來賓指出方向時，「標準引導手勢」應如何比劃？', options: ['五指併攏、掌心微向上，由下往上畫弧指出方向', '用食指直接指向目的地', '雙手在胸前胡亂揮動', '掌心朝下快速揮手'], answerIndex: 0, explanation: '標準引導手勢為五指併攏、掌心微向上，由下往上畫弧指出方向，切忌用單指指人或指路。' },
+      { num: 19, catId: 'cat3', catName: '路線與動線', title: '行走位置禮儀', question: '引導來賓行走時，接待人員應走在來賓的哪一個相對位置與距離？', options: ['左前方約 1 至 1.5 步距離，並配合來賓步伐', '右後方 5 步遠處', '緊貼在來賓正後方催促前進', '自己快速走到終點再回頭揮手'], answerIndex: 0, explanation: '引導時走在來賓左前方約 1 至 1.5 步距離，步伐配合來賓速度，並不時回頭關注。' },
+      { num: 20, catId: 'cat3', catName: '路線與動線', title: '轉角與階梯提醒', question: '遇到轉彎、門檻、階梯或地面濕滑處時，接待人員應該怎麼做？', options: ['提前停步並用手勢及言語提醒「請小心台階」', '自己默默跨過去即可，不必提醒', '大聲喊叫催促大家快步通過', '直接用手拉扯來賓衣服'], answerIndex: 0, explanation: '遇轉彎、門檻、階梯或地面濕滑處，應提前停步並用手勢及言語提醒「請小心台階」。' },
+      { num: 21, catId: 'cat3', catName: '路線與動線', title: '電梯與門扉禮儀', question: '陪同來賓搭乘電梯時，正確的禮儀順序為何？', options: ['先入按住開門鍵請來賓進入，到達時請來賓先出', '讓來賓自己進電梯按鍵，自己留在後面', '自己先快速衝出電梯，不需顧慮來賓', '背對來賓站在電梯門口擋住去路'], answerIndex: 0, explanation: '開門時先護住門緣請來賓先行；搭電梯時先入按住開門鍵，到達時請來賓先出。' },
+      { num: 22, catId: 'cat3', catName: '路線與動線', title: '入座引導技巧', question: '引導來賓入座時，應該注意什麼原則？', options: ['依來賓身分引導至適當區域就座，並確認座位舒適', '請所有來賓一律隨便找最角落的位置坐', '不顧座位安排，讓來賓自己摸索', '優先安排新求道人坐在離講台最遠且昏暗處'], answerIndex: 0, explanation: '依來賓身分（如前輩、新求道人、班員）引導至適當區域就座，並貼心確認座位舒適。' },
+      { num: 23, catId: 'cat3', catName: '路線與動線', title: '協助安頓隨身包', question: '對於來賓攜帶的大件行李或背包，接待人員應如何引導？', options: ['提醒放置於指定置物區，保持走道暢通', '直接堆放在緊急出口門前', '放置在主要走道正中央方便看管', '不予理會，任由行李阻礙動線'], answerIndex: 0, explanation: '提醒大件行李或背包放置於指定置物區，確保走道暢通與活動安全。' },
+      { num: 24, catId: 'cat3', catName: '路線與動線', title: '交接銜接順暢', question: '將來賓引導至報到處、佛堂或下一站點後，應做好哪一件事？', options: ['與該區服務人員明確交接，不讓來賓無所適從', '放下人就轉身跑開，不必知會他人', '叫來賓自己大喊找人協助', '請來賓站在走廊上原地等待半小時'], answerIndex: 0, explanation: '將來賓引導至報到處、佛堂或下一站點時，須與該區服務人員明確交接，不讓來賓無所適從。' },
+      { num: 25, catId: 'cat4', catName: '言談與溝通', title: '語調溫和清晰', question: '在佛堂周邊等莊嚴場合與來賓交談時，音量與語速應如何拿捏？', options: ['語調溫和清晰、語速平穩，並放輕聲量', '刻意大聲喊叫以示精神飽滿', '語速極快，愈快說完愈有效率', '含糊小聲到讓人聽不清楚'], answerIndex: 0, explanation: '說話音量適中、語速平穩，在莊嚴場合（如佛堂周邊）放輕聲量，保持溫和清晰。' },
+      { num: 26, catId: 'cat4', catName: '言談與溝通', title: '多用禮貌用語', question: '日常接待對話中，自然融入哪些禮貌用語最能展現修道人的謙和涵養？', options: ['「請、謝謝、對不起」', '「隨便、沒關係、不知道」', '「快一點、不要擋路、去那邊」', '「聽我的、照規定走」'], answerIndex: 0, explanation: '多用「請、謝謝、對不起」，將禮貌用語自然融入對話，展現修道人的謙和涵養。' },
+      { num: 27, catId: 'cat4', catName: '言談與溝通', title: '使用肯定與正面語氣', question: '若需引導來賓不要走某條通道，下列哪一種說法最符合「肯定與正面語氣」？', options: ['「前賢您好，我們請從這邊走會更順暢。」', '「這邊不能走！沒看到告示嗎？」', '「喂，這裡禁止通行，馬上回頭。」', '「走這邊不行，會妨礙我們工作。」'], answerIndex: 0, explanation: '將「這邊不能走」轉換為「前賢您好，我們請從這邊走會更順暢」，用肯定與正面語氣引導。' },
+      { num: 28, catId: 'cat4', catName: '言談與溝通', title: '專注傾聽不打斷', question: '當來賓詢問或反映問題時，接待人員的正確肢體與傾聽態度為何？', options: ['身體微前傾專注聆聽，待對方說完再回應', '邊聽邊看手錶或四處張望', '不等對方說完就急著打斷反駁', '背對對方整理資料邊敷衍回應'], answerIndex: 0, explanation: '來賓詢問或反映問題時，身體微前傾專注聆聽，待對方說完再回應，展現尊重。' },
+      { num: 29, catId: 'cat4', catName: '言談與溝通', title: '精準回答班程資訊', question: '面對來賓詢問當日法會或班程資訊時，接待人員應該做到什麼？', options: ['熟知主題、時間表及講師陣容，簡明扼要說明', '要來賓自己上網慢慢查詢', '含糊敷衍說「反正進去聽就知道」', '完全記不得，也沒準備時間表參考'], answerIndex: 0, explanation: '熟知當日法會、班程主題、時間表及講師陣容，能簡明扼要地向來賓說明。' },
+      { num: 30, catId: 'cat4', catName: '言談與溝通', title: '不知不臆測', question: '遇到不確定的道務問題時，下列哪一種回應最恰當？', options: ['誠懇表示「請稍候，我為您向負責前賢確認」', '為了面子隨意猜測一個答案', '直接回說「這個我也不知道，你問別人吧」', '轉移話題裝作沒聽到'], answerIndex: 0, explanation: '不知不臆測！遇到不確定的道務問題，應誠懇表示「請稍候，我為您向負責前賢確認」。' },
+      { num: 31, catId: 'cat4', catName: '言談與溝通', title: '尊重隱私與分寸', question: '與新道親或來賓交談時，應秉持什麼分寸？', options: ['不過度打探個人隱私，談話內容以成全、關懷為主', '追問對方的薪資收入與家庭私事', '八卦討論其他道親的是非', '強迫對方交換所有私人聯絡方式'], answerIndex: 0, explanation: '尊重隱私與分寸，不過度打探新道親或來賓的個人隱私，談話內容以成全、關懷為主。' },
+      { num: 32, catId: 'cat4', catName: '言談與溝通', title: '化解抱怨與情緒', question: '若來賓對座位、空調或流程表示不滿與抱怨時，第一步應該怎麼做？', options: ['先同理致歉並迅速協調處理', '與對方爭辯是道場規矩不能改', '告訴對方「別人都可以，為什麼你不行」', '冷眼旁觀等對方自己消氣'], answerIndex: 0, explanation: '遇來賓對座位、空調或流程有意見時，應先同理致歉，再迅速協調相關人員處理。' },
+      { num: 33, catId: 'cat5', catName: '佛堂與奉茶', title: '進出佛堂規矩', question: '進出佛堂的一般規矩（以佛桌方向為準），下列哪一項正確？', options: ['遵守「左門入、右門出」或各佛堂規定動線，進出不踩門檻', '哪邊門近就走哪邊，可順便踩門檻', '只從正中央進出以示自己地位高', '邊進出佛堂邊大聲講電話'], answerIndex: 0, explanation: '進出佛堂應遵守「左門入、右門出」（以佛桌方向為準）或各佛堂規定動線，且進出不踩門檻。' },
+      { num: 34, catId: 'cat5', catName: '佛堂與奉茶', title: '佛堂內行走禮儀', question: '在佛堂內經過佛桌前或仙佛聖像前，以及經過正在參駕者後方時，應分別如何行禮？', options: ['佛桌前行問訊禮；參駕者後方微欠身快速通過', '皆大步快速走過不必示意', '在參駕者前方直接穿越', '對著佛桌揮手即可'], answerIndex: 0, explanation: '經過佛桌前或仙佛聖像前須行問訊禮；經過前輩或正在參駕者後方，應微欠身快速通過。' },
+      { num: 35, catId: 'cat5', catName: '佛堂與奉茶', title: '參駕與辭駕引導', question: '面對新道親或遠道而來的道親，接待人員在佛堂應如何引導禮節？', options: ['協助向老母及諸天仙佛參駕，並視情況引導向點傳師接駕', '請他們自己進去隨便拜一拜就好', '告訴他們不需要任何參駕儀式', '直接帶到餐廳用餐，結束再說'], answerIndex: 0, explanation: '協助新道親或遠道而來的道親向老母及諸天仙佛參駕，並視情況引導向點傳師接駕。' },
+      { num: 36, catId: 'cat5', catName: '佛堂與奉茶', title: '奉茶備品衛生', question: '準備奉茶時，下列哪一項最符合「奉茶備品衛生」的要求？', options: ['確認茶杯潔淨無水漬、水溫溫熱不燙口，並使用托盤端送', '直接用手一次抓好幾個茶杯邊走邊分', '倒剛煮沸的滾燙熱水端給來賓', '茶杯外有明顯水漬也無妨，擦在衣服上就好'], answerIndex: 0, explanation: '確認茶杯潔淨無水漬、茶水溫度適中（溫熱不燙口），並使用托盤端送以保衛生與禮貌。' },
+      { num: 37, catId: 'cat5', catName: '佛堂與奉茶', title: '雙手奉茶禮儀', question: '雙手奉茶給來賓時，從哪個方向奉上並搭配什麼問候語最恰當？', options: ['從右後方或適當位置奉上，輕聲說「前賢請用茶」', '直接越過來賓頭頂遞到面前，不發一語', '把杯子用力拍在桌上叫對方自己喝', '單手把茶杯推過去即可'], answerIndex: 0, explanation: '奉茶時雙手捧杯（或托盤穩托），從來賓右後方或適當位置奉上，輕聲說「前賢請用茶」。' },
+      { num: 38, catId: 'cat5', catName: '佛堂與奉茶', title: '適時添茶與撤杯', question: '活動中關於「添茶與撤杯」的注意事項為何？', options: ['留意剩餘量主動添茶；撤收時輕手不發出碰撞聲', '等茶杯乾掉且來賓反映才添茶', '撤杯時快速將杯子疊在一起發出清脆碰撞聲', '課程進行一半時大聲詢問誰要添茶'], answerIndex: 0, explanation: '留意茶水剩餘量適時主動添茶；空杯或活動結束後輕手撤收，不發出碰撞聲。' },
+      { num: 39, catId: 'cat5', catName: '佛堂與奉茶', title: '環境隨時維護', question: '執勤期間看見地面有紙屑、水漬或歪斜的椅背時，應如何處理？', options: ['隨時順手整理恢復整潔，保持環境清爽', '等活動結束清潔組來再處理即可', '假裝沒看到直接跨過去', '指著髒污處大聲問是誰弄的'], answerIndex: 0, explanation: '執勤期間隨時留意地面紙屑、水漬或歪斜的椅背，順手整理恢復整潔。' },
+      { num: 40, catId: 'cat6', catName: '應變與合作', title: '人員走位與補位意識', question: '當大門口、電梯口或報到處出現人潮高峰時，團隊應具備什麼意識？', options: ['各崗位互相照應，遇人潮高峰主動補位', '堅守原位不動，絕對不管其他崗位的忙亂', '大家全部擠在一起聊天等待人潮過去', '直接暫停接待等大家自己散開'], answerIndex: 0, explanation: '各崗位（大門口、電梯口、報到處、佛堂門口）互相照應，遇人潮高峰主動補位。' },
+      { num: 41, catId: 'cat6', catName: '應變與合作', title: '貴賓與點傳師接待通報', question: '遇點傳師、講師或外賓蒞臨時，接待人員應在第一時間怎麼做？', options: ['透過對講機或指定方式通報司儀與負責人員', '自己默默引導到最後一排，不必告訴別人', '等活動結束後再跟司儀提這件事', '請貴賓在門口等接待人員自己去找人'], answerIndex: 0, explanation: '遇點傳師、講師或外賓蒞臨，第一時間透過對講機或指定方式通報司儀與負責人員，妥善安排接駕。' },
+      { num: 42, catId: 'cat6', catName: '應變與合作', title: '身體不適緊急處理', question: '若遇道親突然頭暈或身體不適時，接待人員應採取的正確應變為何？', options: ['立即通報醫護組並陪同至休息區照料、提供溫開水', '請對方在原地自己忍耐一下', '馬上聚集一大群人圍觀討論病情', '自行拿出不明藥物給對方服用'], answerIndex: 0, explanation: '備妥基本醫藥箱、溫開水與休息區；遇道親頭暈或身體不適，立即通報醫護組並陪同照料。' },
+      { num: 43, catId: 'cat6', catName: '應變與合作', title: '突發天候應對', question: '若活動期間突然降雨或出現高溫天氣，接待組應迅速採取什麼措施？', options: ['迅速啟動備用雨具、擦拭地板或引導至陰涼處', '關閉大門不讓尚未到場的道親進入', '不必做任何準備，讓大家淋雨或曬太陽', '只顧著把自己的雨傘收好'], answerIndex: 0, explanation: '遇突然降雨或高溫，迅速啟動備用雨具、擦拭地板防滑或引導道親至陰涼處休息。' },
+      { num: 44, catId: 'cat6', catName: '應變與合作', title: '安全與秩序維護', question: '如果在道場內發現陌生可疑人員或推銷行為，應該怎麼處理？', options: ['委婉引導離開道場範圍，確保道親安全', '主動購買推銷產品並幫忙推薦給道親', '直接與對方大聲爭吵推擠', '完全不管，讓對方在佛堂自由遊走'], answerIndex: 0, explanation: '留意陌生可疑人員或推銷行為，委婉引導離開道場範圍，確保道親安全與道場秩序。' },
+      { num: 45, catId: 'cat6', catName: '應變與合作', title: '圓滿送客與檢討回饋', question: '活動結束送客與撤崗後，接待團隊應完成哪兩項工作以達圓滿？', options: ['列隊歡送道聲「前賢慢走、一路順風」，撤崗後參與檢討會分享回饋', '活動一結束立即各自回家不道別', '不需檢討，把物品隨手堆放即可', '只在門口滑手機等所有道親自行離開'], answerIndex: 0, explanation: '有始有終方為圓滿，結束時應列隊歡送道親並道聲「前賢慢走、一路順風」，撤崗後參與檢討會，分享心得與改進建議。' }
+    ];
+
+    const BANDAO_QUESTION_BANK = [
+      { num: 1, catId: 'bd1', catName: '一般接待與茶水', title: '進門鞠躬問候', question: '在辦道「一般接待」中，當道親或來賓進門時，接待人員應如何鞠躬問候？', options: ['「前賢好，請淨手」', '「前賢辛苦了，請直接就坐」', '「您好，請問有預約嗎」', '「恭喜您今天求道」'], answerIndex: 0, explanation: '辦道一般接待中，進門就應鞠躬問好，親切說：「前賢好，請淨手」。' },
+      { num: 2, catId: 'bd1', catName: '一般接待與茶水', title: '一般接待準備物品', question: '辦道「一般接待」需要準備的物品中，不包含下列哪一項？', options: ['點傳師專用水果盤（屬於點傳師接待備品）', '點傳師毛巾一條', '乾洗手液', '室內拖鞋（乾坤）'], answerIndex: 0, explanation: '辦道一般接待準備物品包含：點傳師毛巾一條、乾洗手液、室內拖鞋（乾坤）、一般道親小茶杯若干個；水果盤屬於點傳師接待專用備品。' },
+      { num: 3, catId: 'bd1', catName: '一般接待與茶水', title: '講完道義前備茶水量', question: '講完道義前，一般接待人員應先備妥多少滿度的茶水，待講完後一一遞上？', options: ['5 分滿', '3 分滿', '7 分滿', '9 分滿'], answerIndex: 0, explanation: '細則規定：講完道義前應先備妥茶水（約 5 分滿），待講完後一一遞上。' },
+      { num: 4, catId: 'bd1', catName: '一般接待與茶水', title: '辦道遞茶水時機', question: '辦道時除了講完道義後遞茶水外，還有哪一個時機需配合操持視狀況遞上茶水？', options: ['講三寶前', '獻供時', '請壇時', '點道當下'], answerIndex: 0, explanation: '辦道時需準備好茶水，在「講三寶前」配合操持視狀況遞上。' },
+      { num: 5, catId: 'bd1', catName: '一般接待與茶水', title: '引導求道人流程', question: '辦道一般接待的引導流程中，應引導求道人將隨身物品放置好之後，接著引導至何處？', options: ['掛號處', '休息室', '廚房', '佛堂講台後方'], answerIndex: 0, explanation: '進門問候並引導放置行李、外套後，應引導求道人至「掛號處」。' },
+      { num: 6, catId: 'bd2', catName: '講師接待', title: '講師專用茶杯花色', question: '根據《辦道接待工作細則》，育睿伙食團為「講師」準備的專用茶杯是什麼花色？', options: ['紫色花色', '粉紅花色', '素白無花紋', '青綠色花色'], answerIndex: 0, explanation: '細則備註：講師專用茶杯在育睿為「紫色花色」（點傳師為粉紅花色）。' },
+      { num: 7, catId: 'bd2', catName: '講師接待', title: '講師上台前端茶水量', question: '講師上台前，接待人員應先端茶（溫開水約幾分滿）再打毛巾？', options: ['約 5 分滿', '約 3 分滿', '約 7 分滿', '約 9 分滿'], answerIndex: 0, explanation: '講師上台前應先端茶（約 5 分滿溫開水）再打毛巾，並說「講師請用開水」、「講師請淨手」。' },
+      { num: 8, catId: 'bd2', catName: '講師接待', title: '上課開始端上開水量', question: '講師上課開始時，接待人員端上講桌的毛巾與溫開水，開水量應為多少？', options: ['約 7 分滿', '約 3 分滿', '約 5 分滿', '約 9 分滿'], answerIndex: 0, explanation: '上課開始時，端上講桌的毛巾與溫開水水量應為約 7 分滿。' },
+      { num: 9, catId: 'bd2', catName: '講師接待', title: '講師下課後服務順序', question: '講師下課後，接待人員的服務順序與茶水量為何？', options: ['先打毛巾、再端溫開水（約 5～6 分滿）', '先端茶水（7 分滿）、再打毛巾', '直接遞冷開水與毛巾', '先收講桌資料再問好'], answerIndex: 0, explanation: '講師下課後應先打毛巾、再端溫開水（量約 5～6 分滿）。' },
+      { num: 10, catId: 'bd2', catName: '講師接待', title: '講桌毛巾茶杯擺放', question: '講師上課喊「二」道親向主講者問好時，接待人員將毛巾與茶水送上講桌的正確擺放方式為何？', options: ['毛巾放於傳題者內側，茶杯於外，杯耳朝向傳題者', '茶杯放於內側，毛巾於外，杯耳朝外', '毛巾墊在茶杯下方', '隨手置於講桌中央'], answerIndex: 0, explanation: '細則附圖說明：毛巾放於傳題者內側，茶杯放於外側，杯耳朝向傳題者，方便順手取用。' },
+      { num: 11, catId: 'bd2', catName: '講師接待', title: '授課完畢問候語', question: '講師授課完畢回到休息位置放下資料後，接待人員拿毛巾鞠躬時應輕聲說什麼？', options: ['「講師了愿快樂，請淨手」', '「講師辛苦了，請休息」', '「講師請用開水」', '「講師慢走，一路順風」'], answerIndex: 0, explanation: '授課完畢講師回到休息位置放下資料後，接待人員拿毛巾鞠躬輕聲說：「講師了愿快樂，請淨手」。' },
+      { num: 12, catId: 'bd2', catName: '講師接待', title: '司儀喊「一」時之動作', question: '上課開始時，當司儀喊「一」講師入佛堂向仙佛三鞠躬，接待人員的正確動作為何？', options: ['端進毛巾茶水走至講桌旁一步距離的位置等待', '直接放到講桌上後立刻轉身退出', '等喊「三」才進入佛堂', '站在佛堂門口觀禮'], answerIndex: 0, explanation: '喊「一」時端進毛巾茶水走至講桌旁一步距離的位置；喊「二」時一同向講者鞠躬並送上講桌；喊「三」時鞠躬退出佛堂。' },
+      { num: 13, catId: 'bd3', catName: '點傳師接待', title: '點傳師專用茶杯花色', question: '根據細則，育睿伙食團為「點傳師」準備的專用茶杯是什麼花色？', options: ['粉紅花色', '紫色花色', '深藍花色', '透明玻璃杯'], answerIndex: 0, explanation: '細則備註：點傳師專用茶杯在育睿為「粉紅花色」（講師為紫色花色）。' },
+      { num: 14, catId: 'bd3', catName: '點傳師接待', title: '點傳師打毛巾人員安排', question: '關於為點傳師打毛巾的人員安排，下列敘述何者正確？', options: ['乾道點傳師由乾道接待人員打毛巾，坤道點傳師由坤道接待人員打毛巾', '一律由乾道接待人員負責', '一律由接待組長親自負責', '隨機輪流沒有性別區分'], answerIndex: 0, explanation: '點傳師接待須嚴守乾坤分際：乾道點傳師由乾道接待人員打毛巾，坤道點傳師由坤道接待人員打毛巾。' },
+      { num: 15, catId: 'bd3', catName: '點傳師接待', title: '獻供前靜心時間', question: '獻供前應預留多久時間讓點傳師守玄靜心？', options: ['3～5 分鐘', '1 分鐘內', '10～15 分鐘', '無須預留時間'], answerIndex: 0, explanation: '細則規定：獻供前 3～5 分鐘應讓點傳師守玄靜心。' },
+      { num: 16, catId: 'bd3', catName: '點傳師接待', title: '點傳師打毛巾淨手時機', question: '下列哪一個「不是」細則中列出的點傳師打毛巾淨手時機？', options: ['講道義進行到一半時', '獻結緣香前、後', '請壇前與就點道位前', '出洗手間時與飯前飯後'], answerIndex: 0, explanation: '點傳師打毛巾淨手時機包含：獻結緣香前/後、請壇前、就點道位前、乾坤點道後、出洗手間時、易流汗時及飯前飯後，不包含講道義進行到一半時。' },
+      { num: 17, catId: 'bd3', catName: '點傳師接待', title: '飯前飯後接待方式', question: '點傳師用餐時應做到：', options: ['飯前打毛巾，飯後打毛巾並送開水（7 分滿）', '飯前送開水（7 分滿），飯後不打毛巾', '飯前飯後皆只送開水', '飯後打毛巾並送 5 分滿冷開水'], answerIndex: 0, explanation: '點傳師用餐時應做到：飯前打毛巾，飯後打毛巾並送開水（約 7 分滿）。' },
+      { num: 18, catId: 'bd3', catName: '點傳師接待', title: '求道後慈悲完畢服務', question: '求道後點傳師向求道人慈悲完畢時，接待人員的服務順序與開水量為何？', options: ['先打毛巾、再端溫開水（約 5 分滿）', '先端茶水（7 分滿）、再打毛巾', '先收水果盤再打毛巾', '僅需遞送濕紙巾'], answerIndex: 0, explanation: '求道後點傳師向求道人慈悲完畢時，應先打毛巾、再端溫開水（量約 5 分滿）。' },
+      { num: 19, catId: 'bd4', catName: '細則說明與擺放', title: '茶杯準備與檢查細節', question: '準備茶杯與端茶水前，下列哪一項檢查細節是錯誤的？', options: ['若杯緣有缺角可繼續使用只要放在內側', '檢查茶杯內外潔淨、茶水新鮮、冷熱合宜', '端茶前茶杯外側水滴一定要擦乾', '因講課傷身與喉嚨，開水要用溫的，勿用冷開水'], answerIndex: 0, explanation: '細則明訂：茶杯內外須潔淨、外側水滴一定要擦乾，且「杯緣有缺角即應淘汰」，切勿繼續使用。' },
+      { num: 20, catId: 'bd4', catName: '細則說明與擺放', title: '講師開水水溫拿捏', question: '上課講課期間為講師準備開水時，水溫應如何拿捏？', options: ['要用溫開水，天冷可稍熱，勿用冷開水', '一律使用冰涼冷開水幫助提神', '一律使用剛煮沸的滾燙熱水', '隨意裝飲水機常溫水即可'], answerIndex: 0, explanation: '細則備註：因上課講課傷身與喉嚨，開水記得要用溫的，天冷可稍熱，勿用冷開水。' }
+    ];
+
+    const STORAGE_KEYS = {
+      USER: 'reception_quiz_user_v1',
+      RECORDS: 'reception_quiz_records_v1'
+    };
+
+    let currentMainTheme = 'general';
+    let selectedCategoryId = 'all';
+    let currentGuideTab = 'general';
+    let quizQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+    let hasAnsweredCurrent = false;
+    let currentReviewFilter = 'all';
+    let currentUser = null;
+    const sheetEndpoint = SHEET_ENDPOINT;
+    let cloudLeaderboardCache = null;
+
+    function getCurrentMonthKey() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      return `${y}-${m}`;
+    }
+
+    function loadAuthAndEndpoint() {
+      try {
+        const rawUser = localStorage.getItem(STORAGE_KEYS.USER);
+        currentUser = rawUser ? JSON.parse(rawUser) : null;
+      } catch (e) {
+        currentUser = null;
+      }
+    }
+
+    function updateUserUI() {
+      const monthKey = getCurrentMonthKey();
+      document.getElementById('home-month-badge').textContent = `結算月份：${monthKey}`;
+
+      const navLabel = document.getElementById('nav-user-label');
+      const statusEl = document.getElementById('home-user-status');
+
+      if (currentUser && currentUser.nickname) {
+        navLabel.textContent = `${currentUser.nickname}（已登入）`;
+        const localRecords = getLocalRecords();
+        const monthlyPoints = localRecords
+          .filter((r) => r.monthKey === monthKey && r.userId === currentUser.userId)
+          .reduce((sum, r) => sum + Number(r.score || 0), 0);
+        const infoParts = [currentUser.temple, currentUser.studyClass].filter(Boolean).join('／');
+        statusEl.textContent = `${infoParts ? `${infoParts} ・ ` : ''}${currentUser.nickname}｜本月本機累積積分：${monthlyPoints} 分（已連線 Google 試算表）`;
+      } else {
+        navLabel.textContent = '尚未登入';
+        statusEl.textContent = '尚未登入：請先填寫佛堂、研究班與暱稱，測驗積分將依月份累計並同步至 Google 試算表。';
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('auth-temple-input').value = currentUser?.temple || '';
+      document.getElementById('auth-class-input').value = currentUser?.studyClass || '';
+      document.getElementById('auth-nickname-input').value = currentUser?.nickname || '';
+      const feedback = document.getElementById('auth-feedback');
+      if (feedback) {
+        feedback.textContent = '';
+        feedback.classList.add('hidden');
+      }
+      const modal = document.getElementById('auth-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeAuthModal() {
+      const modal = document.getElementById('auth-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function logoutUser() {
+      currentUser = null;
+      localStorage.removeItem(STORAGE_KEYS.USER);
+      updateUserUI();
+      closeAuthModal();
+    }
+
+    async function submitLogin() {
+      const temple = document.getElementById('auth-temple-input').value.trim();
+      const studyClass = document.getElementById('auth-class-input').value.trim();
+      const nickname = document.getElementById('auth-nickname-input').value.trim();
+      const feedback = document.getElementById('auth-feedback');
+
+      if (!temple || !studyClass || !nickname) {
+        if (feedback) {
+          feedback.textContent = '請完整填寫「佛堂」、「研究班」與「暱稱」後再登入。';
+          feedback.classList.remove('hidden');
+        }
+        return;
+      }
+
+      const userId = `${temple}_${studyClass}_${nickname}`;
+      currentUser = { userId, temple, studyClass, nickname, loginAt: new Date().toISOString() };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(currentUser));
+
+      updateUserUI();
+      closeAuthModal();
+
+      await postToSheet({
+        action: 'login',
+        monthKey: getCurrentMonthKey(),
+        userId: currentUser.userId,
+        temple: currentUser.temple,
+        studyClass: currentUser.studyClass,
+        nickname: currentUser.nickname,
+        timestamp: currentUser.loginAt
+      });
+    }
+
+    function getLocalRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.RECORDS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLocalRecord(record) {
+      const records = getLocalRecords();
+      records.push(record);
+      localStorage.setItem(STORAGE_KEYS.RECORDS, JSON.stringify(records));
+    }
+
+    async function postToSheet(payload) {
+      if (!sheetEndpoint) return null;
+      try {
+        const res = await fetch(sheetEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return null;
+        return await res.json();
+      } catch (e) {
+        console.warn('Google 試算表同步失敗：', e);
+        return null;
+      }
+    }
+
+    function populateMonthOptions(selectedMonth) {
+      const select = document.getElementById('lb-month-select');
+      const currentMonth = getCurrentMonthKey();
+      const months = new Set([currentMonth]);
+      getLocalRecords().forEach((r) => {
+        if (r.monthKey) months.add(r.monthKey);
+      });
+      if (cloudLeaderboardCache?.months) {
+        cloudLeaderboardCache.months.forEach((m) => months.add(m));
+      }
+
+      const sorted = Array.from(months).sort().reverse();
+      select.innerHTML = sorted
+        .map((m) => `<option value="${m}" ${m === (selectedMonth || currentMonth) ? 'selected' : ''}>${m} 月榜</option>`)
+        .join('');
+    }
+
+    async function openLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      populateMonthOptions(getCurrentMonthKey());
+      await loadLeaderboard();
+    }
+
+    function closeLeaderboardModal() {
+      const modal = document.getElementById('leaderboard-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function aggregateLeaderboard(records, monthKey) {
+      const map = new Map();
+      records
+        .filter((r) => r.monthKey === monthKey)
+        .forEach((r) => {
+          const key = r.userId || `${r.temple || ''}_${r.studyClass || ''}_${r.nickname || '匿名道親'}`;
+          if (!map.has(key)) {
+            map.set(key, {
+              userId: key,
+              temple: r.temple || '',
+              studyClass: r.studyClass || '',
+              nickname: r.nickname || '匿名道親',
+              totalScore: 0,
+              quizCount: 0
+            });
+          }
+          const entry = map.get(key);
+          entry.totalScore += Number(r.score || 0);
+          entry.quizCount += 1;
+        });
+
+      return Array.from(map.values()).sort((a, b) => b.totalScore - a.totalScore || b.quizCount - a.quizCount);
+    }
+
+    async function loadLeaderboard() {
+      const monthKey = document.getElementById('lb-month-select').value || getCurrentMonthKey();
+      const bodyEl = document.getElementById('leaderboard-body');
+      const syncStatus = document.getElementById('lb-sync-status');
+      const subtitle = document.getElementById('lb-subtitle');
+
+      subtitle.textContent = `${monthKey} 結算週期（每月 1 日自動開啟新月份榜單）`;
+      bodyEl.innerHTML = `<div class="p-6 text-center text-sm text-walnutLight">載入排行榜中...</div>`;
+
+      let rows = aggregateLeaderboard(getLocalRecords(), monthKey);
+
+      syncStatus.textContent = '正在從 Google 試算表讀取月榜...';
+      try {
+        const url = new URL(sheetEndpoint);
+        url.searchParams.set('monthKey', monthKey);
+        const res = await fetch(url.toString());
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.leaderboard)) {
+            cloudLeaderboardCache = data;
+            populateMonthOptions(monthKey);
+            rows = data.leaderboard;
+            syncStatus.textContent = `已同步 Google 試算表（${monthKey}）`;
+          }
+        } else {
+          syncStatus.textContent = '試算表讀取異常，顯示本機月榜';
+        }
+      } catch (e) {
+        syncStatus.textContent = '無法連線試算表，顯示本機月榜';
+      }
+
+      if (!rows.length) {
+        bodyEl.innerHTML = `<div class="p-8 text-center text-sm text-walnutLight bg-paper/70 rounded-2xl border border-borderWarm">${monthKey} 尚無測驗積分紀錄。</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = rows
+        .map((row, idx) => {
+          const rankBadge =
+            idx === 0 ? 'bg-bronze text-white' :
+            idx === 1 ? 'bg-jade text-white' :
+            idx === 2 ? 'bg-walnut text-white' :
+            'bg-paper text-walnut border border-borderWarm';
+          const meta = [row.temple, row.studyClass, `測驗 ${row.quizCount} 次`].filter(Boolean).join(' ・ ');
+          return `
+            <div class="p-4 rounded-2xl border border-borderWarm bg-paper/60 flex items-center justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="w-8 h-8 rounded-full font-serif font-bold text-sm flex items-center justify-center ${rankBadge}">${idx + 1}</span>
+                <div>
+                  <p class="font-serif font-bold text-walnut text-sm sm:text-base">${row.nickname}</p>
+                  <p class="text-xs text-walnutLight">${meta}</p>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="font-serif font-bold text-xl text-jadeDark">${row.totalScore}</span>
+                <span class="text-xs text-walnutLight ml-1">分</span>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function getActiveCategories() {
+      return currentMainTheme === 'general' ? GENERAL_CATEGORIES : BANDAO_CATEGORIES;
+    }
+
+    function getActiveQuestionBank() {
+      return currentMainTheme === 'general' ? GENERAL_QUESTION_BANK : BANDAO_QUESTION_BANK;
+    }
+
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function showView(viewId) {
+      ['view-home', 'view-quiz', 'view-result'].forEach((id) => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById(viewId).classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goHome() {
+      renderCategorySelector();
+      showView('view-home');
+    }
+
+    function switchMainTheme(theme) {
+      if (currentMainTheme === theme) return;
+      currentMainTheme = theme;
+      selectedCategoryId = 'all';
+
+      const tabGen = document.getElementById('main-tab-general');
+      const tabBd = document.getElementById('main-tab-bandao');
+      if (theme === 'general') {
+        tabGen.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm';
+        tabBd.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60';
+      } else {
+        tabBd.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 bg-jade text-white shadow-sm';
+        tabGen.className = 'py-3.5 px-4 rounded-xl font-serif font-bold text-base transition-all flex items-center justify-center gap-2 text-walnutLight hover:text-walnut hover:bg-white/60';
+      }
+      renderCategorySelector();
+    }
+
+    function selectCategory(catId) {
+      selectedCategoryId = catId;
+      renderCategorySelector();
+    }
+
+    function renderCategorySelector() {
+      const grid = document.getElementById('category-grid');
+      grid.innerHTML = '';
+
+      const categories = getActiveCategories();
+      const totalCount = getActiveQuestionBank().length;
+
+      categories.forEach((cat) => {
+        const isSelected = cat.id === selectedCategoryId;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectCategory(cat.id);
+        btn.className = isSelected
+          ? 'text-left p-4 rounded-2xl border-2 border-jade bg-jadeLight/60 shadow-sm transition-all'
+          : 'text-left p-4 rounded-2xl border border-borderWarm bg-paper/60 hover:border-bronze/60 hover:bg-bronzeLight/30 transition-all';
+
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="font-serif font-bold text-sm sm:text-base ${isSelected ? 'text-jadeDark' : 'text-walnut'}">${cat.short}</span>
+            <span class="text-xs px-2 py-0.5 rounded-full ${isSelected ? 'bg-jade text-white' : 'bg-white text-walnutLight border border-borderWarm'}">${cat.countLabel}</span>
+          </div>
+          <p class="text-xs text-walnutLight">${cat.range}</p>
+        `;
+        grid.appendChild(btn);
+      });
+
+      const hint = document.getElementById('selected-mode-hint');
+      if (selectedCategoryId === 'all') {
+        hint.textContent = `將從全部 ${totalCount} 題隨機抽取 10 題`;
+      } else {
+        const found = categories.find((c) => c.id === selectedCategoryId);
+        hint.textContent = `將練習「${found.short}」（${found.countLabel}，順序隨機）`;
+      }
+    }
+
+    function startQuiz() {
+      const bank = getActiveQuestionBank();
+      let pool = [];
+      if (selectedCategoryId === 'all') {
+        pool = shuffleArray(bank).slice(0, 10);
+      } else {
+        pool = shuffleArray(bank.filter((q) => q.catId === selectedCategoryId));
+      }
+
+      quizQuestions = pool.map((q) => {
+        const correctText = q.options[q.answerIndex];
+        const shuffledOptions = shuffleArray(q.options);
+        return {
+          ...q,
+          shuffledOptions,
+          correctShuffledIndex: shuffledOptions.indexOf(correctText)
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      hasAnsweredCurrent = false;
+      currentReviewFilter = 'all';
+
+      showView('view-quiz');
+      renderCurrentQuestion();
+    }
+
+    function renderCurrentQuestion() {
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+      const letters = ['A', 'B', 'C', 'D'];
+      hasAnsweredCurrent = false;
+
+      document.getElementById('quiz-progress-text').textContent = `第 ${currentIndex + 1} / ${total} 題`;
+      document.getElementById('quiz-category-badge').textContent = q.catName;
+      document.getElementById('quiz-score-badge').textContent = `得分：${score}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentIndex + 1) / total) * 100}%`;
+      document.getElementById('quiz-item-num').textContent = `項目 #${q.num}`;
+      document.getElementById('quiz-item-title').textContent = q.title;
+      document.getElementById('quiz-question-text').textContent = q.question;
+
+      const optionsContainer = document.getElementById('quiz-options-container');
+      optionsContainer.innerHTML = '';
+
+      q.shuffledOptions.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = `opt-btn-${idx}`;
+        btn.onclick = () => selectAnswer(idx);
+        btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border border-borderWarm bg-paper/50 hover:bg-bronzeLight/40 hover:border-bronze/60 transition-all flex items-start gap-3.5 group';
+        btn.innerHTML = `
+          <span class="shrink-0 w-7 h-7 rounded-full bg-white border border-borderWarm text-walnut font-serif font-bold text-sm flex items-center justify-center group-hover:border-bronze group-hover:text-bronzeDark transition-colors">${letters[idx]}</span>
+          <span class="text-sm sm:text-base text-walnut leading-relaxed pt-0.5">${optText}</span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-next-question').classList.add('hidden');
+      document.getElementById('btn-next-text').textContent = currentIndex === total - 1 ? '查看測驗結果' : '下一題';
+    }
+
+    function selectAnswer(chosenIndex) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const q = quizQuestions[currentIndex];
+      const isCorrect = chosenIndex === q.correctShuffledIndex;
+      if (isCorrect) {
+        score += 10;
+      }
+
+      userAnswers.push({ question: q, chosenIndex, isCorrect });
+      document.getElementById('quiz-score-badge').textContent = `得分：${score}`;
+
+      q.shuffledOptions.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-btn-${idx}`);
+        btn.disabled = true;
+        btn.classList.remove('hover:bg-bronzeLight/40', 'hover:border-bronze/60');
+
+        if (idx === q.correctShuffledIndex) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-jade bg-jadeLight text-jadeDark flex items-start gap-3.5';
+        } else if (idx === chosenIndex && !isCorrect) {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 border-crimson bg-crimsonLight text-crimson flex items-start gap-3.5';
+        } else {
+          btn.className = 'w-full text-left p-4 sm:p-5 rounded-2xl border border-borderWarm bg-paper/30 opacity-60 flex items-start gap-3.5';
+        }
+      });
+
+      const feedbackBox = document.getElementById('quiz-feedback');
+      const feedbackIcon = document.getElementById('feedback-icon');
+      const feedbackStatus = document.getElementById('feedback-status');
+      const feedbackExplanation = document.getElementById('feedback-explanation');
+
+      feedbackBox.classList.remove('hidden', 'bg-jadeLight', 'border-jade/30', 'bg-crimsonLight', 'border-crimson/30');
+      if (isCorrect) {
+        feedbackBox.classList.add('bg-jadeLight', 'border-jade/30');
+        feedbackIcon.innerHTML = `<span class="w-7 h-7 rounded-full bg-jade text-white flex items-center justify-center font-bold text-sm">✓</span>`;
+        feedbackStatus.textContent = '回答正確！+10 分';
+        feedbackStatus.className = 'font-serif font-bold text-base mb-1 text-jadeDark';
+      } else {
+        feedbackBox.classList.add('bg-crimsonLight', 'border-crimson/30');
+        feedbackIcon.innerHTML = `<span class="w-7 h-7 rounded-full bg-crimson text-white flex items-center justify-center font-bold text-sm">✕</span>`;
+        feedbackStatus.textContent = '這題答錯了，沒關係再記一次重點：';
+        feedbackStatus.className = 'font-serif font-bold text-base mb-1 text-crimson';
+      }
+
+      feedbackExplanation.textContent = q.explanation;
+      document.getElementById('btn-next-question').classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizQuestions.length - 1) {
+        currentIndex += 1;
+        renderCurrentQuestion();
+      } else {
+        renderResult();
+        showView('view-result');
+        recordQuizScoreToSheetAndLocal();
+      }
+    }
+
+    async function recordQuizScoreToSheetAndLocal() {
+      const monthKey = getCurrentMonthKey();
+      const total = quizQuestions.length;
+      const correctCount = userAnswers.filter((a) => a.isCorrect).length;
+      const actor = currentUser || { userId: 'guest', temple: '', studyClass: '', nickname: '訪客前賢' };
+
+      const record = {
+        monthKey,
+        userId: actor.userId,
+        temple: actor.temple,
+        studyClass: actor.studyClass,
+        nickname: actor.nickname,
+        theme: currentMainTheme,
+        categoryId: selectedCategoryId,
+        score,
+        maxScore: total * 10,
+        correctCount,
+        total,
+        timestamp: new Date().toISOString()
+      };
+
+      saveLocalRecord(record);
+      updateUserUI();
+
+      await postToSheet({ action: 'scores', ...record });
+    }
+
+    function renderResult() {
+      const total = quizQuestions.length;
+      const correctCount = userAnswers.filter((a) => a.isCorrect).length;
+      const accuracy = Math.round((correctCount / total) * 100);
+      const maxScore = total * 10;
+
+      document.getElementById('result-score').textContent = score;
+      document.getElementById('result-total').textContent = `/ ${maxScore} 分`;
+      document.getElementById('result-accuracy').textContent = `答對 ${correctCount} / ${total} 題（正確率 ${accuracy}%）`;
+
+      const commentEl = document.getElementById('result-comment');
+      if (accuracy === 100) {
+        commentEl.textContent = '恭喜前賢！全數答對，禮儀細則嫻熟於心，展現道場莊嚴與道氣！';
+      } else if (accuracy >= 80) {
+        commentEl.textContent = '表現非常優秀！絕大多數接待重點都已掌握，稍加複習錯題便能更加圓滿。';
+      } else if (accuracy >= 60) {
+        commentEl.textContent = '已有不錯的基礎，建議點擊「只看錯題」或查閱「重點講義」溫故知新。';
+      } else {
+        commentEl.textContent = '萬事起頭難，接待功夫貴在細心體察，多複習幾次一定能熟能生巧！';
+      }
+
+      filterReview('all');
+    }
+
+    function filterReview(mode) {
+      currentReviewFilter = mode;
+      const btnAll = document.getElementById('filter-all');
+      const btnWrong = document.getElementById('filter-wrong');
+
+      if (mode === 'all') {
+        btnAll.className = 'px-3 py-1 rounded-full bg-walnut text-white font-medium';
+        btnWrong.className = 'px-3 py-1 rounded-full bg-paper text-walnutLight border border-borderWarm hover:border-crimson/50';
+      } else {
+        btnWrong.className = 'px-3 py-1 rounded-full bg-crimson text-white font-medium';
+        btnAll.className = 'px-3 py-1 rounded-full bg-paper text-walnutLight border border-borderWarm hover:border-walnut/40';
+      }
+
+      const listEl = document.getElementById('result-review-list');
+      listEl.innerHTML = '';
+
+      const items = mode === 'all' ? userAnswers : userAnswers.filter((a) => !a.isCorrect);
+      if (items.length === 0) {
+        listEl.innerHTML = `<div class="p-6 text-center text-sm text-walnutLight bg-paper/60 rounded-2xl border border-borderWarm">太棒了！本次測驗沒有任何錯題。</div>`;
+        return;
+      }
+
+      items.forEach((entry) => {
+        const q = entry.question;
+        const chosenText = q.shuffledOptions[entry.chosenIndex];
+        const correctText = q.shuffledOptions[q.correctShuffledIndex];
+
+        const card = document.createElement('div');
+        card.className = `p-4 sm:p-5 rounded-2xl border ${entry.isCorrect ? 'border-jade/25 bg-jadeLight/25' : 'border-crimson/25 bg-crimsonLight/25'}`;
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-2 mb-2">
+            <span class="text-xs font-medium text-walnutLight">#${q.num} ・ ${q.catName} ・ ${q.title}</span>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-xs font-medium ${entry.isCorrect ? 'bg-jade text-white' : 'bg-crimson text-white'}">
+              ${entry.isCorrect ? '答對' : '答錯'}
+            </span>
+          </div>
+          <p class="font-serif font-semibold text-walnut text-sm sm:text-base mb-2.5">${q.question}</p>
+          <div class="space-y-1 text-xs sm:text-sm mb-2.5">
+            <p><span class="text-walnutLight">您的作答：</span><span class="${entry.isCorrect ? 'text-jadeDark font-medium' : 'text-crimson font-medium'}">${chosenText}</span></p>
+            ${entry.isCorrect ? '' : `<p><span class="text-walnutLight">正確答案：</span><span class="text-jadeDark font-medium">${correctText}</span></p>`}
+          </div>
+          <p class="text-xs sm:text-sm text-walnutLight bg-white/80 p-3 rounded-xl border border-borderWarm/70 leading-relaxed">
+            <strong class="text-bronzeDark">解析：</strong>${q.explanation}
+          </p>
+        `;
+        listEl.appendChild(card);
+      });
+    }
+
+    function switchGuideTab(tab) {
+      currentGuideTab = tab;
+      const btnGen = document.getElementById('guide-tab-general');
+      const btnBd = document.getElementById('guide-tab-bandao');
+      if (tab === 'general') {
+        btnGen.className = 'px-4 py-2 rounded-xl text-sm font-serif font-semibold bg-jade text-white shadow-sm transition-all';
+        btnBd.className = 'px-4 py-2 rounded-xl text-sm font-serif font-semibold text-walnutLight bg-white border border-borderWarm hover:text-walnut transition-all';
+      } else {
+        btnBd.className = 'px-4 py-2 rounded-xl text-sm font-serif font-semibold bg-jade text-white shadow-sm transition-all';
+        btnGen.className = 'px-4 py-2 rounded-xl text-sm font-serif font-semibold text-walnutLight bg-white border border-borderWarm hover:text-walnut transition-all';
+      }
+      renderGuideModalBody();
+    }
+
+    function renderGuideModalBody() {
+      const body = document.getElementById('guide-modal-body');
+      body.innerHTML = '';
+
+      const catSource = currentGuideTab === 'general' ? GENERAL_CATEGORIES : BANDAO_CATEGORIES;
+      const bankSource = currentGuideTab === 'general' ? GENERAL_QUESTION_BANK : BANDAO_QUESTION_BANK;
+      const catGroups = catSource.filter((c) => c.id !== 'all');
+
+      catGroups.forEach((cat) => {
+        const items = bankSource.filter((q) => q.catId === cat.id);
+        const section = document.createElement('div');
+        section.className = 'bg-paper/70 rounded-2xl border border-borderWarm p-4 sm:p-5';
+
+        section.innerHTML = `
+          <div class="flex items-center justify-between mb-3 pb-2 border-b border-borderWarm">
+            <h4 class="font-serif font-bold text-base sm:text-lg text-jadeDark">${cat.name}</h4>
+            <span class="text-xs text-bronzeDark font-medium">${cat.range}</span>
+          </div>
+          <ul class="space-y-2.5">
+            ${items.map((item) => `
+              <li class="text-sm leading-relaxed flex items-start gap-2.5">
+                <span class="shrink-0 w-6 h-6 rounded-full bg-bronzeLight text-bronzeDark text-xs font-bold flex items-center justify-center mt-0.5">${item.num}</span>
+                <div>
+                  <strong class="text-walnut">${item.title}：</strong>
+                  <span class="text-walnutLight">${item.explanation}</span>
+                </div>
+              </li>
+            `).join('')}
+          </ul>
+        `;
+        body.appendChild(section);
+      });
+    }
+
+    function openGuideModal() {
+      currentGuideTab = currentMainTheme;
+      switchGuideTab(currentGuideTab);
+      const modal = document.getElementById('guide-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    function closeGuideModal() {
+      const modal = document.getElementById('guide-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAuthAndEndpoint();
+      updateUserUI();
+      renderCategorySelector();
+    });
+  </script>
+</body>
+</html>
